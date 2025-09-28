@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Основные цвета -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    
+    <!-- Минималистичная бело-оранжевая палитра -->
+    <!-- Основной оранжевый -->
+    <color name="primary_orange">#ED692A</color>
+    <color name="primary_orange_dark">#D45A20</color>
+    <color name="primary_orange_light">#F07A40</color>
+    <color name="primary_orange_ultra_light">#FFF3E0</color>
+    
+    <!-- Совместимость со старыми цветами (для постепенного перехода) -->
+    <color name="primary_blue">#ED692A</color>
+    <color name="primary_blue_dark">#D45A20</color>
+    <color name="primary_blue_light">#F07A40</color>
+    
+    <!-- Дополнительные оранжевые оттенки -->
+    <color name="accent_orange">#FF9800</color>
+    <color name="accent_orange_bright">#FFB74D</color>
+    <color name="accent_orange_soft">#FFCC80</color>
+    
+    <!-- Фоновые цвета -->
+    <color name="background_light">#FFFFFF</color>
+    <color name="background_white">#FFFFFF</color>
+    <color name="background_soft">#FEFEFE</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_grey">#FAFAFA</color>
+    <color name="surface_orange_tint">#FFF8F5</color>
+    
+    <!-- Текстовые цвета -->
+    <color name="text_primary">#2C2C2C</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_hint">#999999</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_orange">#ED692A</color>
+    
+    <!-- Границы и разделители -->
+    <color name="divider">#F0F0F0</color>
+    <color name="border_light">#E8E8E8</color>
+    <color name="border_orange">#FFE0D6</color>
+    
+    <!-- Состояния -->
+    <color name="disabled_button_color">#E0E0E0</color>
+    <color name="ripple_orange">#1FED692A</color>
+    <color name="ripple_light">#0A000000</color>
+    
+    <!-- Тени -->
+    <color name="shadow_light">#0D000000</color>
+    <color name="shadow_orange">#1AED692A</color>
+    
+    <!-- Успех/Ошибка -->
+    <color name="success">#4CAF50</color>
+    <color name="error">#F44336</color>
+    <color name="warning">#FF9800</color>
+    
+    <!-- Прозрачность -->
+    <color name="transparent">#00000000</color>
+    <color name="overlay_light">#80FFFFFF</color>
+</resources>

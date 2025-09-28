@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/surface_light">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Введите код подтверждения"
+        android:fontFamily="@font/ubuntu_medium"
+        android:textSize="18sp"
+        android:textColor="@color/text_primary"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/verification_code_et"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Введите код"
+        android:fontFamily="@font/ubuntu_medium"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:backgroundTint="@color/surface_light"
+        android:inputType="number"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/confirm_code_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Подтвердить"
+        android:textAllCaps="false"
+        android:fontFamily="@font/ubuntu_medium"
+        android:textColor="@color/text_primary"
+        android:backgroundTint="@color/primary_blue"/>
+</LinearLayout>

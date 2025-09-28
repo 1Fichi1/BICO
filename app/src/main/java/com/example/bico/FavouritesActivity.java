@@ -1,0 +1,144 @@
+package com.example.bico;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * <summary>
+ * Класс FavouritesActivity используется для управления списком избранных товаров.
+ * Он синхронизирует данные с Firebase Firestore и предоставляет пользователю удобный интерфейс для просмотра избранных товаров.
+ * </summary>
+ */
+
+public class FavouritesActivity extends AppCompatActivity {
+    private FirebaseAuth auth;
+    private FirebaseFirestore db;
+    private RecyclerView favouritesRecyclerView;
+    private FavouritesAdapter favouritesAdapter;
+    private List<Product> favouritesList;
+    private ImageView backIcon;
+    private TextView emptyFavouritesText, empty_favourites_hint_text;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_favourites);
+
+        auth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+
+        if (auth.getCurrentUser() == null) {
+            Toast.makeText(this, "Пожалуйста, авторизуйтесь", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
+        backIcon = findViewById(R.id.back_icon);
+        favouritesRecyclerView = findViewById(R.id.favourites_recycler_view);
+        emptyFavouritesText = findViewById(R.id.empty_favourites_text);
+        empty_favourites_hint_text = findViewById(R.id.empty_favourites_hint_text);
+
+        favouritesList = new ArrayList<>();
+        favouritesAdapter = new FavouritesAdapter(this, favouritesList);
+        favouritesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        favouritesRecyclerView.setAdapter(favouritesAdapter);
+
+        backIcon.setOnClickListener(v -> onBackPressed());
+
+        loadFavourites();
+
+        View headerView = findViewById(R.id.header);
+        new Header(headerView, this);
+
+        listenForProductsChanges(); // Добавляем слушатель изменений в products
+    }
+
+    private void loadFavourites() {
+        String userId = auth.getCurrentUser().getUid();
+        db.collection("users").document(userId)
+                .collection("favorites")
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) {
+                        Toast.makeText(this, "Ошибка загрузки избранного: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    List<Product> newFavouritesList = new ArrayList<>();
+                    for (QueryDocumentSnapshot document : value) {
+                        Product product = document.toObject(Product.class);
+                        product.setFavorite(true);
+                        newFavouritesList.add(product);
+                    }
+
+                    favouritesList.clear();
+                    favouritesList.addAll(newFavouritesList);
+
+                    emptyFavouritesText.setVisibility(favouritesList.isEmpty() ? View.VISIBLE : View.GONE);
+                    empty_favourites_hint_text.setVisibility(favouritesList.isEmpty() ? View.VISIBLE : View.GONE);
+                    favouritesRecyclerView.setVisibility(favouritesList.isEmpty() ? View.GONE : View.VISIBLE);
+
+                    syncQuantities(); // Синхронизируем quantity после загрузки избранного
+                    favouritesAdapter.notifyDataSetChanged();
+                });
+    }
+
+    private void syncQuantities() {
+        for (Product favouriteProduct : favouritesList) {
+            db.collection("products")
+                    .whereEqualTo("article", favouriteProduct.getArticle())
+                    .get()
+                    .addOnSuccessListener(queryDocumentSnapshots -> {
+                        if (!queryDocumentSnapshots.isEmpty()) {
+                            Product updatedProduct = queryDocumentSnapshots.getDocuments().get(0).toObject(Product.class);
+                            favouriteProduct.setQuantity(updatedProduct.getQuantity());
+                            favouritesAdapter.notifyDataSetChanged();
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        Toast.makeText(this, "Ошибка синхронизации количества: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    });
+        }
+    }
+
+    private void listenForProductsChanges() {
+        db.collection("products")
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) {
+                        Toast.makeText(this, "Ошибка синхронизации товаров: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    for (QueryDocumentSnapshot document : value) {
+                        Product updatedProduct = document.toObject(Product.class);
+                        for (Product favouriteProduct : favouritesList) {
+                            if (favouriteProduct.getArticle().equals(updatedProduct.getArticle())) {
+                                favouriteProduct.setQuantity(updatedProduct.getQuantity());
+                            }
+                        }
+                    }
+                    favouritesAdapter.notifyDataSetChanged();
+                });
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+    }
+}

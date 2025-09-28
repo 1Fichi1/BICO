@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "40813552395",
+    "project_id": "bicodb-6b621",
+    "storage_bucket": "bicodb-6b621.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:40813552395:android:6918b4f7fcb83ed8fcf80e",
+        "android_client_info": {
+          "package_name": "com.example.bico"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7jRuGcvIMpJOSODSYmz4zfBQUJWt60TQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:40813552395:android:2663b07227d943d8fcf80e",
+        "android_client_info": {
+          "package_name": "com.example.bico"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7jRuGcvIMpJOSODSYmz4zfBQUJWt60TQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,89 @@
+package com.example.bico;
+
+import java.io.Serializable;
+
+/**
+ * <summary>
+ * Класс Product представляет модель товара для фитнес-магазина BICO.
+ * Хранит подробную информацию о товаре, включая цену, категорию и статус избранного.
+ * Поддерживает сериализацию для передачи между компонентами Android.
+ * </summary>
+ */
+
+public class Product implements Serializable {
+    private String article;
+    private String caseName;
+    private String description;
+    private String img;
+    private String power;
+    private long price;
+    private String ram;
+    private String ssd;
+    private String title;
+    private boolean isFavorite;
+    private String category; // Изменено с int на String
+    private int quantity;
+    private long salesCount;
+
+    public Product() {}
+
+    public Product(String article, String caseName, String description,
+                   String img, String power, long price,
+                   String ram, String ssd, String title, boolean isFavorite, String category, int quantity, long salesCount) {
+        this.article = article;
+        this.caseName = caseName;
+        this.description = description;
+        this.img = img;
+        this.power = power;
+        this.price = price;
+        this.ram = ram;
+        this.ssd = ssd;
+        this.title = title;
+        this.isFavorite = isFavorite;
+        this.category = category;
+        this.quantity = quantity;
+        this.salesCount = salesCount;
+    }
+
+    public String getArticle() { return article; }
+    public void setArticle(String article) { this.article = article; }
+
+    public String getCaseName() { return caseName; }
+    public void setCaseName(String caseName) { this.caseName = caseName; }
+
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+
+    public String getImg() { return img; }
+    public void setImg(String img) { this.img = img; }
+
+
+    public String getPower() { return power; }
+    public void setPower(String power) { this.power = power; }
+
+    public long getPrice() { return price; }
+    public void setPrice(long price) { this.price = price; }
+
+    public String getRam() { return ram; }
+    public void setRam(String ram) { this.ram = ram; }
+
+    public String getSsd() { return ssd; }
+    public void setSsd(String ssd) { this.ssd = ssd; }
+
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public boolean isFavorite() { return isFavorite; }
+    public void setFavorite(boolean favorite) { isFavorite = favorite; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+
+    public long getSalesCount() { return salesCount; }
+    public void setSalesCount(long salesCount) { this.salesCount = salesCount; }
+}
